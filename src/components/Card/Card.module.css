@@ -34,12 +34,12 @@
     padding: 0 8px;
   }
   
-  .pill {
-    background-color: var(--color-black);
-    color: var(--color-white);
-    font-size: 12px;
-    padding: 4px 8px;
-    border-radius: 10px;
+  .chip {
+    background-color: var(--color-black) !important;
+    color: var(--color-white) !important;
+    font-size: 12px !important;
+    height: 24px !important;
+    border-radius: 10px !important;
   }
   
   .title {

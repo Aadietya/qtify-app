@@ -1,9 +1,18 @@
 import React, { useState } from "react";
+import { Tab, Tabs } from "@mui/material";
 import Card from "../Card/Card";
 import Carousel from "../Carousel/Carousel";
 import styles from "./Section.module.css";
 
-function Section({ title, data, type, showToggle = true }) {
+function Section({
+  title,
+  data,
+  type,
+  showToggle = true,
+  filters = null,
+  selectedFilterIndex = 0,
+  onFilterChange = null,
+}) {
   const [carouselToggle, setCarouselToggle] = useState(true);
 
   const handleToggle = () => {
@@ -24,6 +33,26 @@ function Section({ title, data, type, showToggle = true }) {
           </button>
         )}
       </div>
+
+      {Array.isArray(filters) && filters.length > 0 && onFilterChange && (
+        <Tabs
+          value={selectedFilterIndex}
+          onChange={(_, idx) => onFilterChange(idx)}
+          textColor="inherit"
+          TabIndicatorProps={{
+            style: { backgroundColor: "var(--color-primary)" },
+          }}
+          className={styles.tabs}
+        >
+          {filters.map((filter) => (
+            <Tab
+              key={filter.key ?? filter.label}
+              label={filter.label}
+              className={styles.tab}
+            />
+          ))}
+        </Tabs>
+      )}
 
       {carouselToggle ? (
         <Carousel
