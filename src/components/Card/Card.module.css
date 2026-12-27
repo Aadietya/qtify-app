@@ -1,0 +1,52 @@
+.wrapper {
+    width: 159px;
+    flex: 0 0 159px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .card {
+    position: relative;
+    width: 159px;
+    height: 205px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--color-black);
+  }
+  
+  .image {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+  }
+  
+  .banner {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 35px;
+    background-color: var(--color-white);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+  }
+  
+  .pill {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 10px;
+  }
+  
+  .title {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
